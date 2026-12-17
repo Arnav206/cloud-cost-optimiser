@@ -19,7 +19,6 @@ class ProviderResponse(ORMResponse):
 
 # 2. REGION RESPONSE
 
-
 class RegionResponse(ORMResponse):
 
     region_id: int
