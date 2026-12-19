@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app  import models, schemas
-from app import models, schemas
 
 
 app = FastAPI(
@@ -31,6 +30,12 @@ def get_regions(db: Session = Depends(get_db)):
     regions = db.query(models.Region).all()
     return regions
 
+# GET ALL SERVICES
+@app.get("/services", response_model=list[schemas.ServiceResponse])
+def get_services(db: Session = Depends(get_db)):
+    services = db.query(models.Service).all()
+    return services
+
 # GET ALL RESOURCE TYPES
 @app.get("/resource-types", response_model=list[schemas.ResourceTypeResponse])
 def get_resource_types(db: Session = Depends(get_db)):
@@ -43,3 +48,4 @@ def get_pricing(db: Session = Depends(get_db)):
     pricing = db.query(models.Pricing).all()
     return pricing
 
+      
